@@ -1,0 +1,62 @@
+{
+    "fields": [
+        {
+            "name": "product_id",
+            "type": "integer#unsigned"
+        },
+        {
+            "name": "color_id",
+            "type": "integer#unsigned"
+        },
+        {
+            "name": "product_color_image",
+            "type": "file"
+        },
+        {
+            "name": "status",
+            "type": "select",
+            "options": {"1":"Active", "0":"Disabled"}
+        }
+        
+    ],
+    "foreign_keys": [
+        {
+            "column": "product_id",
+            "references": "id",
+            "on": "products",
+            "onDelete": "cascade"
+        },
+        {
+            "column": "color_id",
+            "references": "id",
+            "on": "colors",
+            "onDelete": "cascade"
+        }
+    ],
+    "relationships": [
+        {
+            "name": "product",
+            "type": "belongsTo",
+            "class": "App\\Models\\Product"
+        },
+        {
+            "name": "color",
+            "type": "belongsTo",
+            "class": "App\\Models\\Color"
+        }
+    ],
+    "validations": [
+        {
+            "field": "product_id",
+            "rules": "required"
+        },
+        {
+            "field": "color_id",
+            "rules": "required"
+        },
+        {
+            "field": "product_color_image",
+            "rules": "required"
+        }
+    ]
+}

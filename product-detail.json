@@ -1,0 +1,63 @@
+{
+    "fields": [
+        {
+            "name": "name",
+            "type": "string"
+        },
+        {
+            "name": "short_description",
+            "type": "text"
+        },
+        {
+            "name": "tag_line",
+            "type": "string"
+        },
+        {
+            "name": "category_id",
+            "type": "integer#unsigned"
+        },
+        {
+            "name": "long_description",
+            "type": "text"
+        },
+        {
+            "name": "tip_size",
+            "type": "string"
+        },
+        {
+            "name": "key_features",
+            "type": "text"
+        },
+        {
+            "name": "front_image",
+            "type": "file"
+        },
+        {
+            "name": "status",
+            "type": "select",
+            "options": {"1":"Active", "0":"Disabled"}
+        }
+        
+    ],
+    "foreign_keys": [
+        {
+            "column": "category_id",
+            "references": "id",
+            "on": "categories",
+            "onDelete": "cascade"
+        }
+    ],
+    "relationships": [
+        {
+            "name": "category",
+            "type": "belongsTo",
+            "class": "App\\Models\\Category"
+        }
+    ],
+    "validations": [
+        {
+            "field": "title",
+            "rules": "required|max:10"
+        }
+    ]
+}
